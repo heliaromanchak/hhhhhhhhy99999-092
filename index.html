@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Scan</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#ffeaf3;
+color:#cc3366;
+text-align:center;
+overflow:hidden;
+}
+
+/* title */
+
+.title{
+font-size:26px;
+font-weight:bold;
+margin-top:20px;
+color:#ff4d94;
+}
+
+/* top image */
+
+.box{
+margin:15px auto;
+width:240px;
+padding:10px;
+border-radius:20px;
+border:2px solid #ffd1e6;
+background:#fff0f7;
+}
+
+.box img{
+width:100%;
+border-radius:14px;
+}
+
+/* messages */
+
+.messages{
+margin-top:10px;
+height:50px;
+}
+
+.message{
+display:inline-block;
+background:white;
+padding:8px 12px;
+border-radius:20px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+animation:fade 3s forwards;
+}
+
+@keyframes fade{
+0%{opacity:0; transform:translateY(10px)}
+20%{opacity:1}
+80%{opacity:1}
+100%{opacity:0}
+}
+
+/* fingerprint */
+
+.fingerprint{
+margin-top:120px;
+width:120px;
+height:120px;
+border-radius:50%;
+background:white;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 10px 30px rgba(255,105,180,0.3);
+margin-left:auto;
+margin-right:auto;
+position:relative;
+cursor:pointer;
+}
+
+.fingerprint img{
+width:80px;
+}
+
+/* waves */
+
+.wave{
+position:absolute;
+width:120px;
+height:120px;
+border-radius:50%;
+border:2px solid pink;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+animation:wave 1.5s infinite;
+}
+
+.wave:nth-child(2){
+animation-delay:0.5s;
+}
+
+@keyframes wave{
+0%{transform:translate(-50%,-50%) scale(1); opacity:1}
+100%{transform:translate(-50%,-50%) scale(2); opacity:0}
+}
+
+/* analyzing */
+
+.analyzing{
+margin-top:10px;
+font-size:18px;
+}
+
+/* final screen */
+
+.final{
+display:none;
+margin-top:40px;
+}
+
+.final.show{
+display:block;
+}
+
+.final img{
+width:260px;
+border-radius:16px;
+}
+
+/* congrats */
+
+.congrats{
+font-size:26px;
+margin-top:20px;
+color:#ff4d94;
+display:none;
+}
+
+.congrats.show{
+display:block;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="title">
+Wow! Let’s find out if you’re pregnant
+</div>
+
+<div class="box" id="topBox">
+<img src="https://i.pinimg.com/736x/69/53/58/6953588c2742511db6082714357d6612.jpg">
+</div>
+
+<div class="messages" id="messages"></div>
+
+<div class="fingerprint" id="finger"
+     onmousedown="startScan()"
+     ontouchstart="startScan()">
+
+<img src="https://i.pinimg.com/1200x/8e/3c/2b/8e3c2b0364db210d09740462b208a333.jpg">
+
+</div>
+
+<div class="analyzing" id="analyzeText"></div>
+
+<div class="congrats" id="congrats">Congratulations!</div>
+
+<div class="final" id="final">
+<img src="https://i.pinimg.com/736x/6a/c0/f5/6ac0f59bc9ab33ff484a8a120b6371a3.jpg">
+</div>
+
+<script>
+
+/* messages */
+
+const texts=[
+"This is so exciting!",
+"We’re about to find out!",
+"How do you feel?"
+]
+
+texts.forEach((t,i)=>{
+setTimeout(()=>{
+const m=document.createElement("div")
+m.className="message"
+m.innerText=t
+document.getElementById("messages").appendChild(m)
+setTimeout(()=>m.remove(),3000)
+},i*2000)
+})
+
+/* scan */
+
+function startScan(){
+
+document.getElementById("analyzeText").innerText="Analyzing..."
+
+createWaves()
+
+setTimeout(()=>{
+
+// скрываем всё лишнее
+document.getElementById("topBox").style.display="none"
+document.getElementById("finger").style.display="none"
+document.getElementById("messages").style.display="none"
+
+// показываем результат
+document.getElementById("analyzeText").innerText=""
+document.getElementById("congrats").classList.add("show")
+document.getElementById("final").classList.add("show")
+
+confetti({
+particleCount:200,
+spread:120,
+colors:["#ff66b2","#ff99cc","#ffd6e8"]
+})
+
+},1500)
+
+}
+
+/* waves */
+
+function createWaves(){
+
+for(let i=0;i<2;i++){
+let w=document.createElement("div")
+w.className="wave"
+document.querySelector(".fingerprint").appendChild(w)
+setTimeout(()=>w.remove(),2000)
+}
+
+}
+
+</script>
+
+</body>
+</html>
